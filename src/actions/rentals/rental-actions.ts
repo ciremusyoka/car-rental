@@ -2,9 +2,9 @@
 
 import { z } from 'zod'
 import { RentalStatus, VehicleStatus, type Rental } from '@prisma/client'
-import { notifyCustomer } from '@/lib/utils'
-import prisma from '@/lib/prisma'
-import { canReturnRental, RentalPermissionResponse } from '@/lib/permissions'
+import { canReturnRental, RentalPermissionResponse } from '@/src/lib/permissions'
+import prisma from '@/src/lib/prisma'
+import { notifyCustomer } from '@/src/lib/utils'
 
 // Input validation schema
 const ReturnRentalSchema = z.object({
