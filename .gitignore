@@ -36,6 +36,14 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local work plan
+test.html
+work-plan.md
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# prisma
+/prisma/.env
+/src/generated/prisma
