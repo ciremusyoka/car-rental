@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { RentalStatus, type Rental, type Car } from '@prisma/client'
-import { returnRental } from '@/src/actions'
+import ReturnRentalModal from './return-rental-modal'
+import SuccessModal from '../success-modal'
 
 type RentalWithCar = Rental & { Car: Car }
 
@@ -19,15 +20,21 @@ interface RentalTableProps {
 export default function RentalTable({ initialRentals }: RentalTableProps) {
   const [rentals, setRentals] = useState<RentalWithCar[]>(initialRentals)
   const [filter, setFilter] = useState<FilterStatus>(FilterStatus.All)
-  const [loading, setLoading] = useState<string | null>(null)
+  const [showReturnModal, setShowReturnModal] = useState<string | null>(null)
+  const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false)
 
   const filteredRentals = rentals.filter(rental => {
     if (filter === FilterStatus.All) return true
     return rental.status === filter
   })
 
-  const handleReturnRental = async (rentalId: string) => {
-
+  const rentalUpdateSuccess = (data: Rental) => {
+    setShowReturnModal(null)
+    setShowSuccessModal(true)
+    const updatedRentals = rentals.map(rental =>
+      rental.id === data.id ? { ...rental, ...data } : rental
+    )
+    setRentals(updatedRentals)
   }
 
   return (
@@ -95,11 +102,10 @@ export default function RentalTable({ initialRentals }: RentalTableProps) {
                 <td className="px-4 py-2 border">
                   {rental.status === RentalStatus.Active && (
                     <button
-                      onClick={() => handleReturnRental(rental.id)}
-                      disabled={loading === rental.id}
-                      className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 disabled:opacity-50"
+                      onClick={() => setShowReturnModal(rental.id)}
+                      className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
                     >
-                      {loading === rental.id ? 'Processing...' : 'Mark as Returned'}
+                      Mark as Returned
                     </button>
                   )}
                 </td>
@@ -114,6 +120,19 @@ export default function RentalTable({ initialRentals }: RentalTableProps) {
           No rentals found for the selected filter.
         </p>
       )}
+
+      <ReturnRentalModal
+        isOpen={!!showReturnModal}
+        onClose={() => setShowReturnModal(null)}
+        rentalId={showReturnModal || ''}
+        onSubmitSuccess={rentalUpdateSuccess}
+      />
+
+      <SuccessModal
+        onClose={() => setShowSuccessModal(false)}
+        message={"Rental has been updated successfully."}
+        show={showSuccessModal}
+      />
     </div>
   )
 }
