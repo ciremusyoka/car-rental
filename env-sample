@@ -1,0 +1,2 @@
+# Use local db (sqlite).
+DATABASE_URL="file:./dev.db"
