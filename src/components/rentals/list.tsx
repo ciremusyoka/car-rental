@@ -1,11 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { RentalStatus, type Rental, type Car } from '@prisma/client'
+import { RentalStatus, type Rental } from '@prisma/client'
 import ReturnRentalModal from './return-rental-modal'
 import SuccessModal from '../success-modal'
-
-type RentalWithCar = Rental & { Car: Car }
 
 enum FilterStatus {
   All = 'All',
@@ -14,11 +12,11 @@ enum FilterStatus {
 }
 
 interface RentalTableProps {
-  initialRentals: RentalWithCar[]
+  initialRentals: Rental[]
 }
 
 export default function RentalTable({ initialRentals }: RentalTableProps) {
-  const [rentals, setRentals] = useState<RentalWithCar[]>(initialRentals)
+  const [rentals, setRentals] = useState<Rental[]>(initialRentals)
   const [filter, setFilter] = useState<FilterStatus>(FilterStatus.All)
   const [showReturnModal, setShowReturnModal] = useState<string | null>(null)
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false)
